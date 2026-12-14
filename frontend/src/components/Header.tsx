@@ -14,20 +14,17 @@ export function Header() {
   const { isAuthenticated } = useAuth()
   const isTopicsPage = location.pathname === '/topics' || location.pathname.startsWith('/topics/')
   
-  // Проверяем, страница авторизации или нет
   const isAuthPage = location.pathname === '/login' || location.pathname === '/register'
 
   return (
     <header className="h-[72px] border-b border-line bg-bar">
       <div className="mx-auto flex h-full w-full max-w-[1040px] items-center gap-3 px-6">
         
-        {/* 1. Логотип (всегда) */}
         <Link to="/" className="flex items-center gap-2.5 rounded-lg text-xl font-semibold text-fg mr-6">
           <Icon name="shield" size={28} className="text-accent-ink" />
           <span className="max-sm:hidden">CTF Workbench</span>
         </Link>
 
-        {/* Каталог доступен и в демонстрационном режиме без регистрации. */}
         {(isAuthenticated || isTopicsPage) && (
           <nav className="flex items-center gap-2 max-md:hidden">
             <Link to="/" className="px-4 py-2 rounded-lg text-base font-medium text-soft hover:text-fg transition-colors">
@@ -44,12 +41,9 @@ export function Header() {
 
         <div className="flex-1" />
 
-        {/* 3. Кнопка темы (всегда) */}
         <ThemeToggle />
 
-        {/* 4. Правая часть (Зависит от статуса) */}
         {isAuthenticated ? (
-          // Если залогинен: Профиль
           <button className="flex items-center gap-2 p-1 pr-3 rounded-full bg-inset border border-line hover:bg-fg/5 transition-colors">
             <div className="w-8 h-8 rounded-full bg-accent text-on-accent flex items-center justify-center font-bold">
               A
@@ -58,7 +52,6 @@ export function Header() {
             <Icon name="chevronDown" size={16} className="text-muted" />
           </button>
         ) : (
-          // Если НЕ залогинен и НЕ на странице авторизации: Кнопки Войти/Регистрация
           !isAuthPage && (
             <>
               <Link to="/login" className={outlineBtn}>

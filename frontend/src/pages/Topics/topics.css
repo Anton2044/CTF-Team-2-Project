@@ -3,14 +3,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes progress-in {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 .topic-enter { animation: topic-in 450ms ease-out both; }
-.topic-progress-fill { animation: progress-in 650ms cubic-bezier(.2,.8,.2,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .topic-enter, .topic-progress-fill { animation: none; }
+  .topic-enter { animation: none; }
 }
