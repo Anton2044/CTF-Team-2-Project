@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { registerUser } from '../../api/auth';
 
 type RegisterFormData = {
   username: string;
@@ -15,6 +16,8 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const {
     register,
@@ -23,11 +26,18 @@ export function RegisterForm() {
     formState: { errors },
   } = useForm<RegisterFormData>();
 
-  const onSubmit = (data: RegisterFormData) => {
+  const onSubmit = async (data: RegisterFormData) => {
     setIsLoading(true);
-    console.log('Данные регистрации:', data);
-    // Имитация запроса
-    setTimeout(() => setIsLoading(false), 1000);
+    setServerError(null);
+
+    try {
+      await registerUser(data.username, data.email, data.password);
+      navigate('/login');
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Произошла ошибка');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -50,7 +60,14 @@ export function RegisterForm() {
             <input
               id="username"
               type="text"
-              {...register('username', { required: 'Введите ник' })}
+              {...register('username', {
+                required: 'Введите ник',
+                minLength: { value: 3, message: 'Минимум 3 символа' },
+                pattern: {
+                  value: /^[A-Za-z0-9_]+$/,
+                  message: 'Только латиница, цифры и _',
+                },
+              })}
               placeholder="Придумай ник"
               aria-invalid={errors.username ? true : undefined}
               className="w-full pl-10 pr-4 py-3 bg-transparent border border-line-strong rounded-lg text-base text-fg placeholder-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
@@ -75,12 +92,12 @@ export function RegisterForm() {
             <input
               id="email"
               type="email"
-              {...register('email', { 
+              {...register('email', {
                 required: 'Введите email',
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: 'Некорректный email'
-                }
+                  message: 'Некорректный email',
+                },
               })}
               placeholder="name@example.com"
               aria-invalid={errors.email ? true : undefined}
@@ -106,9 +123,9 @@ export function RegisterForm() {
             <input
               id="password"
               type={showPassword ? 'text' : 'password'}
-              {...register('password', { 
+              {...register('password', {
                 required: 'Введите пароль',
-                minLength: { value: 8, message: 'Минимум 8 символов' }
+                minLength: { value: 8, message: 'Минимум 8 символов' },
               })}
               placeholder="Минимум 8 символов"
               aria-invalid={errors.password ? true : undefined}
@@ -143,9 +160,9 @@ export function RegisterForm() {
             <input
               id="confirmPassword"
               type={showConfirmPassword ? 'text' : 'password'}
-              {...register('confirmPassword', { 
+              {...register('confirmPassword', {
                 required: 'Повторите пароль',
-                validate: (v) => v === getValues('password') || 'Пароли не совпадают'
+                validate: (v) => v === getValues('password') || 'Пароли не совпадают',
               })}
               placeholder="Повторите пароль"
               aria-invalid={errors.confirmPassword ? true : undefined}
@@ -167,6 +184,13 @@ export function RegisterForm() {
             </p>
           )}
         </div>
+
+        {/* Ошибка от сервера */}
+        {serverError && (
+          <div className="text-danger text-base text-center bg-danger/10 p-2 rounded-lg">
+            {serverError}
+          </div>
+        )}
 
         {/* Кнопка отправки */}
         <button
