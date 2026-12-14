@@ -12,6 +12,7 @@ const primaryBtn =
 export function Header() {
   const location = useLocation()
   const { isAuthenticated } = useAuth()
+  const isTopicsPage = location.pathname === '/topics' || location.pathname.startsWith('/topics/')
   
   // Проверяем, страница авторизации или нет
   const isAuthPage = location.pathname === '/login' || location.pathname === '/register'
@@ -26,13 +27,13 @@ export function Header() {
           <span className="max-sm:hidden">CTF Workbench</span>
         </Link>
 
-        {/* 2. Навигация (только если залогинен) */}
-        {isAuthenticated && (
+        {/* Каталог доступен и в демонстрационном режиме без регистрации. */}
+        {(isAuthenticated || isTopicsPage) && (
           <nav className="flex items-center gap-2 max-md:hidden">
             <Link to="/" className="px-4 py-2 rounded-lg text-base font-medium text-soft hover:text-fg transition-colors">
               Главная
             </Link>
-            <Link to="/topics" className="px-4 py-2 rounded-lg text-base font-medium bg-accent/10 text-accent-ink transition-colors">
+            <Link to="/topics" aria-current={isTopicsPage ? 'page' : undefined} className={`px-4 py-2 rounded-lg text-base font-medium transition-colors ${isTopicsPage ? 'bg-accent/10 text-accent-ink' : 'text-soft hover:text-fg'}`}>
               Темы
             </Link>
             <Link to="/rating" className="px-4 py-2 rounded-lg text-base font-medium text-soft hover:text-fg transition-colors">

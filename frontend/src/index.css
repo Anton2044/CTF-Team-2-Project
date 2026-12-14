@@ -18,6 +18,8 @@
   --accent: #20b2aa;
   --accent-ink: #20b2aa;
   --danger: #ee6b73;
+  --warning: #e4b85e;
+  --info: #73adff;
   color-scheme: dark;
 }
 
@@ -37,6 +39,8 @@
   --accent: #20b2aa;
   --accent-ink: #0b8f88;
   --danger: #c0323c;
+  --warning: #936c09;
+  --info: #3269ba;
   color-scheme: light;
 }
 
@@ -57,6 +61,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-on-accent: #041211;
 
   /* Анимации: курсор терминала и «тряска» поля при неверном флаге */
