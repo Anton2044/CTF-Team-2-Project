@@ -7,6 +7,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.auth import router as auth_router
+from app.api.users import router as users_router
+from app.api.content import router as content_router
 from app.core.database import engine
 
 
@@ -27,6 +29,9 @@ app.add_middleware(
 
 
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(users_router, prefix="/api/v1")
+app.include_router(content_router, prefix="/api/v1")
+
 
 
 @app.exception_handler(RequestValidationError)
