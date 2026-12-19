@@ -118,3 +118,13 @@ def get_current_user(
     if user is None:
         raise unauthorized("Invalid or expired access token")
     return user
+
+@router.get(
+    "/me",
+    response_model=UserPublic,
+    responses={401: {"description": "Invalid or expired token"}},
+)
+def get_me(
+    user: Annotated[User, Depends(get_current_user)],
+) -> UserPublic:
+    return UserPublic.model_validate(user)
